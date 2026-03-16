@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Index Checker໒꒱</title>
+
+    <style>
+        body{
+            font-family: cursive;
+            text-align: center;
+            margin-top: 80px;
+            background-color: #ffeaea;
+            
+
+        }
+
+        .container{
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 3px solid lightgray;
+            border-radius: 20px;
+
+        }
+
+        input{
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 12px;
+            border-radius: 20px;
+            border-color: 	#ffeaea;
+            box-shadow: 0px 0px 12px rgba(255,216,216, 1);
+            font-family: cursive;
+
+
+        }
+
+        button{
+            padding: 8px 15px;
+            border-radius: 20px;
+            border-color: 	#ffeaea;
+            box-shadow: 0px 0px 12px rgba(255,216,216, 1);
+            font-family: cursive;
+            color: ;
+
+        }
+
+        .output{
+            margin-top: 15px;
+            text-align: left;
+
+        }
+
+        .textcolor{
+            color: lightgrey;
+            text-shadow: 0px 0px 12px rgba(255,216,216, 1);
+        }
+
+        .Note{
+            color: lightgray;
+            text-shadow: 0px 0px 12px rgba(255,216,216, 1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .label{
+            color: lightgray;
+            text-shadow: 0px 0px 12px rgba(255,216,216, 1);
+            margin-bottom: 8px;
+
+
+        }
+
+
+    </style>
+
+
+</head>
+<body>
+
+    <div class="container">
+        <img class="logo" src="kori.png" style="width: 125px;"> 
+        <h2 class="textcolor"> Electricity Consumption Classifier໒꒱ </h2>
+        <p class="Note">↪ Note : Input the temperature (°C) and humidity (%), then click check to see the heat index and it's status. </p>
+        
+        <p class="label">Degree in °C</p>
+        <input type="number" id="degreevalue" placeholder="Input degree value">
+        <br>
+
+        <p class="label">Humidity in %</p>
+        <input type="number" id="percentagevalue" placeholder="Input percentage value">
+        <br>
+
+        <button onclick="evaluateUsage()">CHECK</button>
+
+        <div class="output">
+            <p id="heat"> </p>
+            <p id="humidity"> </p>
+            <p id="indexchecker"> </p>
+         </div>
+
+
+
+    </div>
+    
+    <div class="textcolor">
+    <script>
+        function evaluateUsage(){
+            var degreevalue = document.getElementById("degreevalue").value;
+            var percentagevalue = document.getElementById("percentagevalue").value;
+
+            if(degreevalue===""){
+                alert("Please enter your usage.");
+                return;
+
+            }
+            if(percentagevalue===""){
+                alert("Please enter your values");
+                return;
+
+            }
+
+
+            var heat = Number(degreevalue);
+            var humidity = Number(percentagevalue);
+        
+            
+
+
+
+            
+
+        indexchecker = ""
+        if(heat>=20 && heat<=24 && humidity>=30 && humidity<=50){
+            indexchecker="Comfortable/Cool";
+        } else if(heat>=25 && heat<=27 && humidity>=40 && humidity<=60){
+            indexchecker="Warm";
+        } else if(heat>=28 && heat<=31 && humidity>=50 && humidity<=70){
+            indexchecker="Hot";
+        } else if(heat>=32 && heat<=35 && humidity>=60 && humidity<=80){
+            indexchecker="Very hot / Caution";
+        } else if(heat>=36 && humidity>=70 && humidity<=100){
+            indexchecker="Extreme heat / Danger";
+        }
+        
+        
+        
+        
+        
+
+      document.getElementById("heat").innerHTML = " Heat Index: " + heat;
+            document.getElementById("indexchecker").innerHTML = " Status: " + indexchecker  
+
+
+    }
+    
+
+
+
+
+    </script>
+    </div>
+
+
+
+
+
+
+    
+</body>
+</html>
